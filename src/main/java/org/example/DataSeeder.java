@@ -5,11 +5,12 @@ import org.example.model.Category;
 import org.example.model.User;
 import org.example.model.UserRole;
 import org.example.service.CategoryService;
-import org.example.service.PasswordHasher;
 import org.example.service.ProductService;
-import org.example.service.SessionContext;
 import org.example.service.UserService;
+import org.example.service.port.PasswordHasher;
+import org.example.service.port.SessionManager;
 
+/** Creates demo data (one admin, one customer, categories and products) when the program starts. */
 public class DataSeeder {
 
     public static final String ADMIN_EMAIL = "admin@shop.com";
@@ -18,12 +19,13 @@ public class DataSeeder {
     public static final String CUSTOMER_PASSWORD = "Customer@123";
 
     public void seed(UserService userService, CategoryService categoryService, ProductService productService,
-                     PasswordHasher passwordHasher, SessionContext session) {
+                     PasswordHasher passwordHasher, SessionManager session) {
         User admin = userService.createUser("Admin", ADMIN_EMAIL, "09120000000",
                 passwordHasher.hash(ADMIN_PASSWORD), UserRole.ADMIN);
         userService.createUser("Demo Customer", CUSTOMER_EMAIL, "09123456789",
                 passwordHasher.hash(CUSTOMER_PASSWORD), UserRole.CUSTOMER);
 
+        // Category and product creation are admin-only use cases, so log in as the admin while seeding.
         session.login(admin);
         Category electronics = categoryService.createCategory("Electronics");
         Category books = categoryService.createCategory("Books");
