@@ -13,6 +13,7 @@ public final class Validator {
     private static final Pattern POSTAL_CODE_PATTERN = Pattern.compile("^[0-9]{5,10}$");
     private static final int MIN_RATING = 1;
     private static final int MAX_RATING = 5;
+    private static final int MIN_PASSWORD_LENGTH = 6;
 
     private Validator() {
     }
@@ -68,6 +69,13 @@ public final class Validator {
     public static void requireRatingInRange(int rating) {
         if (rating < MIN_RATING || rating > MAX_RATING) {
             throw new ValidationException("Rating must be between 1 and 5.");
+        }
+    }
+
+    public static void requireValidPassword(String rawPassword) {
+        requireNotBlank(rawPassword, "Password");
+        if (rawPassword.length() < MIN_PASSWORD_LENGTH) {
+            throw new ValidationException("Password must be at least " + MIN_PASSWORD_LENGTH + " characters.");
         }
     }
 
