@@ -5,23 +5,24 @@ import org.example.model.Address;
 import org.example.model.Order;
 import org.example.model.Payment;
 import org.example.model.PaymentStatus;
+import org.example.service.AddressService;
 import org.example.service.OrderService;
 import org.example.service.PaymentService;
-import org.example.service.UserService;
 
+/** Console screens for checkout, payment and the order history of the logged-in customer. */
 public class OrderCli {
 
     private final OrderService orderService;
     private final PaymentService paymentService;
-    private final UserService userService;
+    private final AddressService addressService;
     private final ConsoleIO io;
     private final ConsoleFormatter formatter;
 
-    public OrderCli(OrderService orderService, PaymentService paymentService, UserService userService,
+    public OrderCli(OrderService orderService, PaymentService paymentService, AddressService addressService,
                     ConsoleIO io, ConsoleFormatter formatter) {
         this.orderService = orderService;
         this.paymentService = paymentService;
-        this.userService = userService;
+        this.addressService = addressService;
         this.io = io;
         this.formatter = formatter;
     }
@@ -35,7 +36,7 @@ public class OrderCli {
 
     public void chooseShippingAddress() {
         long orderId = io.readLong("Order id: ");
-        List<Address> addresses = userService.listMyAddresses();
+        List<Address> addresses = addressService.listMyAddresses();
         if (addresses.isEmpty()) {
             io.println("You have no saved address. Add one in 'Profile and addresses' first.");
             return;

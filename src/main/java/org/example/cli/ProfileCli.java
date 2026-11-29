@@ -3,16 +3,20 @@ package org.example.cli;
 import java.util.List;
 import org.example.model.Address;
 import org.example.model.User;
+import org.example.service.AddressService;
 import org.example.service.UserService;
 
+/** Console screens for the profile and the address book of the logged-in user. */
 public class ProfileCli {
 
     private final UserService userService;
+    private final AddressService addressService;
     private final ConsoleIO io;
     private final ConsoleFormatter formatter;
 
-    public ProfileCli(UserService userService, ConsoleIO io, ConsoleFormatter formatter) {
+    public ProfileCli(UserService userService, AddressService addressService, ConsoleIO io, ConsoleFormatter formatter) {
         this.userService = userService;
+        this.addressService = addressService;
         this.io = io;
         this.formatter = formatter;
     }
@@ -32,7 +36,7 @@ public class ProfileCli {
     }
 
     public void showAddresses() {
-        List<Address> addresses = userService.listMyAddresses();
+        List<Address> addresses = addressService.listMyAddresses();
         if (addresses.isEmpty()) {
             io.println("You have no saved addresses.");
             return;
@@ -51,14 +55,14 @@ public class ProfileCli {
         String addressLine = io.readLine("Address: ");
         String postalCode = io.readLine("Postal code: ");
         boolean makeDefault = io.readYesNo("Use as default address?");
-        userService.addMyAddress(title, recipient, phone, country, city, addressLine, postalCode, makeDefault);
+        addressService.addMyAddress(title, recipient, phone, country, city, addressLine, postalCode, makeDefault);
         io.println("The address was added.");
     }
 
     public void editAddress() {
         showAddresses();
         long addressId = io.readLong("Address id to edit: ");
-        Address current = userService.listMyAddresses().stream()
+        Address current = addressService.listMyAddresses().stream()
                 .filter(address -> address.getId().equals(addressId))
                 .findFirst()
                 .orElse(null);
@@ -74,21 +78,21 @@ public class ProfileCli {
         String city = io.readLineOrKeep("City", current.getCity());
         String addressLine = io.readLineOrKeep("Address", current.getAddressLine());
         String postalCode = io.readLineOrKeep("Postal code", current.getPostalCode());
-        userService.updateMyAddress(addressId, title, recipient, phone, country, city, addressLine, postalCode);
+        addressService.updateMyAddress(addressId, title, recipient, phone, country, city, addressLine, postalCode);
         io.println("The address was updated.");
     }
 
     public void deleteAddress() {
         showAddresses();
         long addressId = io.readLong("Address id to delete: ");
-        userService.removeMyAddress(addressId);
+        addressService.removeMyAddress(addressId);
         io.println("The address was deleted.");
     }
 
     public void chooseDefaultAddress() {
         showAddresses();
         long addressId = io.readLong("Address id to use as default: ");
-        userService.setMyDefaultAddress(addressId);
+        addressService.setMyDefaultAddress(addressId);
         io.println("The default address was changed.");
     }
 }
