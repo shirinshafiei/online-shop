@@ -1,48 +1,47 @@
 package org.example.service;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import org.example.model.Category;
 import org.example.service.exception.DuplicateException;
 import org.example.service.exception.NotFoundException;
+import org.example.service.port.CategoryRepository;
+import org.example.service.port.CurrentUserProvider;
 
+/** Use cases about product categories. */
 public class CategoryService {
 
-    private final Map<Long, Category> categories = new LinkedHashMap<>();
-    private final AtomicLong idSequence = new AtomicLong();
-    private final SessionContext session;
+    private final CategoryRepository categories;
+    private final CurrentUserProvider session;
 
-    public CategoryService(SessionContext session) {
+    public CategoryService(CategoryRepository categories, CurrentUserProvider session) {
+        this.categories = categories;
         this.session = session;
     }
 
+    /** Admin only. */
     public Category createCategory(String name) {
         session.requireAdmin();
         Validator.requireNotBlank(name, "Category name");
-        boolean exists = categories.values().stream()
+        boolean exists = categories.findAll().stream()
                 .anyMatch(category -> category.getName().equalsIgnoreCase(name.trim()));
         if (exists) {
             throw new DuplicateException("A category with this name already exists.");
         }
-        Category category = new Category(idSequence.incrementAndGet(), name.trim());
-        categories.put(category.getId(), category);
+        Category category = new Category(categories.nextId(), name.trim());
+        categories.save(category);
         return category;
     }
 
     public List<Category> listActiveCategories() {
-        return categories.values().stream()
+        return categories.findAll().stream()
                 .filter(Category::isActive)
                 .collect(Collectors.toList());
     }
 
     public Category findActiveById(Long categoryId) {
-        Category category = categories.get(categoryId);
-        if (category == null || !category.isActive()) {
-            throw new NotFoundException("Category not found.");
-        }
-        return category;
+        return categories.findById(categoryId)
+                .filter(Category::isActive)
+                .orElseThrow(() -> new NotFoundException("Category not found."));
     }
 }

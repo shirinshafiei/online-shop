@@ -6,20 +6,21 @@ import org.example.model.Order;
 import org.example.model.OrderStatus;
 import org.example.model.Product;
 import org.example.service.InventoryService;
-import org.example.service.OrderService;
+import org.example.service.OrderAdminService;
 import org.example.service.ProductService;
-import org.example.service.StockChangeRecord;
+import org.example.service.port.StockChangeRecord;
 
+/** Console screens for the admin panel. Permissions are enforced by the services. */
 public class AdminCli {
 
     private final ProductService productService;
     private final InventoryService inventoryService;
-    private final OrderService orderService;
+    private final OrderAdminService orderService;
     private final ConsoleIO io;
     private final ConsoleFormatter formatter;
 
     public AdminCli(ProductService productService, InventoryService inventoryService,
-                    OrderService orderService, ConsoleIO io, ConsoleFormatter formatter) {
+                    OrderAdminService orderService, ConsoleIO io, ConsoleFormatter formatter) {
         this.productService = productService;
         this.inventoryService = inventoryService;
         this.orderService = orderService;
@@ -60,7 +61,7 @@ public class AdminCli {
 
     public void editProduct() {
         long productId = io.readLong("Product id: ");
-        Product current = productService.getProductDetails(productId);
+        Product current = productService.findById(productId);
         io.println("Press Enter to keep the current value.");
         String name = io.readLineOrKeep("Name", current.getName());
         String description = io.readLineOrKeep("Description", current.getDescription());
