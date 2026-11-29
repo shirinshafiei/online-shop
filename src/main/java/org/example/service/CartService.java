@@ -1,28 +1,33 @@
 package org.example.service;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
 import org.example.model.Cart;
 import org.example.model.CartItem;
 import org.example.model.Product;
 import org.example.model.User;
 import org.example.service.exception.NotFoundException;
 import org.example.service.exception.ValidationException;
+import org.example.service.port.CartCleaner;
+import org.example.service.port.CartProvider;
+import org.example.service.port.CartRepository;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.ProductLookup;
 
-public class CartService {
+/** Use cases about the shopping cart. Every method works on the cart of the logged-in user. */
+public class CartService implements CartProvider, CartCleaner {
 
-    private final Map<Long, Cart> carts = new HashMap<>();
-    private final AtomicLong idSequence = new AtomicLong();
-    private final ProductService productService;
-    private final SessionContext session;
+    private final CartRepository carts;
+    private final ProductLookup products;
+    private final CurrentUserProvider session;
 
-    public CartService(ProductService productService, SessionContext session) {
-        this.productService = productService;
+    public CartService(CartRepository carts, ProductLookup products, CurrentUserProvider session) {
+        this.carts = carts;
+        this.products = products;
         this.session = session;
     }
 
+    /** Returns the cart of the logged-in user (created on first use). */
+    @Override
     public Cart getMyCart() {
         return cartOf(session.requireLogin());
     }
@@ -30,7 +35,7 @@ public class CartService {
     public Cart addToCart(Long productId, int quantity) {
         User user = session.requireLogin();
         Validator.requirePositive(quantity, "Quantity");
-        Product product = productService.findById(productId);
+        Product product = products.findById(productId);
         if (!product.isActive()) {
             throw new ValidationException("This product is not available for purchase.");
         }
@@ -41,6 +46,7 @@ public class CartService {
                     + ", already in your cart: " + alreadyInCart + ".");
         }
         cart.addItem(product, quantity);
+        carts.save(cart);
         return cart;
     }
 
@@ -53,6 +59,7 @@ public class CartService {
                     + product.getStock() + ".");
         }
         cart.updateQuantity(productId, quantity);
+        carts.save(cart);
         return cart;
     }
 
@@ -60,12 +67,14 @@ public class CartService {
         Cart cart = getMyCart();
         requireItem(cart, productId);
         cart.removeItem(productId);
+        carts.save(cart);
         return cart;
     }
 
     public Cart clearMyCart() {
         Cart cart = getMyCart();
         cart.clear();
+        carts.save(cart);
         return cart;
     }
 
@@ -73,15 +82,21 @@ public class CartService {
         return getMyCart().calculateTotal();
     }
 
+    /** Used by the payment flow (no login needed): empties the cart of the given user. */
+    @Override
     public void clearCartOfUser(Long userId) {
-        Cart cart = carts.get(userId);
-        if (cart != null) {
+        carts.findByUserId(userId).ifPresent(cart -> {
             cart.clear();
-        }
+            carts.save(cart);
+        });
     }
 
     private Cart cartOf(User user) {
-        return carts.computeIfAbsent(user.getId(), id -> new Cart(idSequence.incrementAndGet(), user));
+        return carts.findByUserId(user.getId()).orElseGet(() -> {
+            Cart cart = new Cart(carts.nextId(), user);
+            carts.save(cart);
+            return cart;
+        });
     }
 
     private CartItem requireItem(Cart cart, Long productId) {
