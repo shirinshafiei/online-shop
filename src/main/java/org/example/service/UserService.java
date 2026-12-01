@@ -1,56 +1,50 @@
 package org.example.service;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicLong;
-import org.example.model.Address;
 import org.example.model.User;
 import org.example.model.UserRole;
 import org.example.service.exception.DuplicateException;
 import org.example.service.exception.NotFoundException;
 import org.example.service.exception.ValidationException;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.UserRepository;
 
+/** Use cases about user accounts and the profile of the logged-in user. (Addresses: {@link AddressService}.) */
 public class UserService {
 
-    private final Map<Long, User> users = new LinkedHashMap<>();
-    private final AtomicLong idSequence = new AtomicLong();
-    private final AtomicLong addressIdSequence = new AtomicLong();
-    private final SessionContext session;
+    private final UserRepository users;
+    private final CurrentUserProvider session;
 
-    public UserService(SessionContext session) {
+    public UserService(UserRepository users, CurrentUserProvider session) {
+        this.users = users;
         this.session = session;
     }
 
+    /** Creates an account. Email or phone is required, both must be valid and not used before. */
     public User createUser(String name, String email, String phone, String passwordHash, UserRole role) {
         Validator.requireNotBlank(name, "Name");
         Validator.requireNotBlank(passwordHash, "Password");
-        String normalizedEmail = normalizeEmail(email);
-        String normalizedPhone = normalizePhone(phone);
+        String normalizedEmail = ContactFormat.normalizeEmail(email);
+        String normalizedPhone = ContactFormat.normalizePhone(phone);
         requireValidContact(normalizedEmail, normalizedPhone);
         requireUnique(normalizedEmail, normalizedPhone, null);
-        User user = new User(idSequence.incrementAndGet(), name.trim(), normalizedEmail,
-                normalizedPhone, passwordHash, role);
-        users.put(user.getId(), user);
+        User user = new User(users.nextId(), name.trim(), normalizedEmail, normalizedPhone, passwordHash, role);
+        users.save(user);
         return user;
     }
 
     public User findById(Long userId) {
-        User user = users.get(userId);
-        if (user == null) {
-            throw new NotFoundException("User not found.");
-        }
-        return user;
+        return users.findById(userId).orElseThrow(() -> new NotFoundException("User not found."));
     }
 
+    /** Finds a user by email or phone number. */
     public Optional<User> findByIdentifier(String identifier) {
         if (identifier == null || identifier.isBlank()) {
             return Optional.empty();
         }
         String email = identifier.trim();
-        String phone = normalizePhone(identifier);
-        return users.values().stream()
+        String phone = ContactFormat.normalizePhone(identifier);
+        return users.findAll().stream()
                 .filter(user -> email.equalsIgnoreCase(user.getEmail())
                         || (phone != null && phone.equals(user.getPhoneNumber())))
                 .findFirst();
@@ -63,73 +57,22 @@ public class UserService {
     public User updateMyProfile(String name, String email, String phone) {
         User user = session.requireLogin();
         Validator.requireNotBlank(name, "Name");
-        String normalizedEmail = normalizeEmail(email);
-        String normalizedPhone = normalizePhone(phone);
+        String normalizedEmail = ContactFormat.normalizeEmail(email);
+        String normalizedPhone = ContactFormat.normalizePhone(phone);
         requireValidContact(normalizedEmail, normalizedPhone);
         requireUnique(normalizedEmail, normalizedPhone, user.getId());
         user.updateName(name.trim());
         user.updateEmail(normalizedEmail);
         user.updatePhoneNumber(normalizedPhone);
+        users.save(user);
         return user;
     }
 
-    public List<Address> listMyAddresses() {
-        return session.requireLogin().getAddresses();
-    }
-
-    public Address addMyAddress(String title, String recipientName, String phone, String country,
-                                String city, String addressLine, String postalCode, boolean makeDefault) {
-        User user = session.requireLogin();
-        validateAddressFields(title, recipientName, phone, country, city, addressLine, postalCode);
-        Address address = new Address(addressIdSequence.incrementAndGet(), user, title.trim(),
-                recipientName.trim(), normalizePhone(phone), country.trim(), city.trim(),
-                addressLine.trim(), postalCode.trim());
-        user.addAddress(address);
-        if (makeDefault) {
-            user.setDefaultAddress(address.getId());
-        }
-        return address;
-    }
-
-    public Address updateMyAddress(Long addressId, String title, String recipientName, String phone,
-                                   String country, String city, String addressLine, String postalCode) {
-        User user = session.requireLogin();
-        Address address = requireAddress(user, addressId);
-        validateAddressFields(title, recipientName, phone, country, city, addressLine, postalCode);
-        address.updateAddress(title.trim(), recipientName.trim(), normalizePhone(phone), country.trim(),
-                city.trim(), addressLine.trim(), postalCode.trim());
-        return address;
-    }
-
-    public void removeMyAddress(Long addressId) {
-        User user = session.requireLogin();
-        requireAddress(user, addressId);
-        user.removeAddress(addressId);
-    }
-
-    public void setMyDefaultAddress(Long addressId) {
-        User user = session.requireLogin();
-        requireAddress(user, addressId);
-        user.setDefaultAddress(addressId);
-    }
-
-    private Address requireAddress(User user, Long addressId) {
-        try {
-            return user.findAddress(addressId);
-        } catch (IllegalArgumentException e) {
-            throw new NotFoundException("Address not found.");
-        }
-    }
-
-    private void validateAddressFields(String title, String recipientName, String phone, String country,
-                                       String city, String addressLine, String postalCode) {
-        Validator.requireNotBlank(title, "Address title");
-        Validator.requireNotBlank(recipientName, "Recipient name");
-        Validator.requireValidPhone(normalizePhone(phone));
-        Validator.requireNotBlank(country, "Country");
-        Validator.requireNotBlank(city, "City");
-        Validator.requireNotBlank(addressLine, "Address");
-        Validator.requireValidPostalCode(postalCode == null ? null : postalCode.trim());
+    /** Stores a new password hash (used by the password-reset use case). */
+    public void updatePasswordHash(Long userId, String passwordHash) {
+        User user = findById(userId);
+        user.changePassword(passwordHash);
+        users.save(user);
     }
 
     private void requireValidContact(String email, String phone) {
@@ -145,7 +88,7 @@ public class UserService {
     }
 
     private void requireUnique(String email, String phone, Long excludedUserId) {
-        for (User other : users.values()) {
+        for (User other : users.findAll()) {
             if (other.getId().equals(excludedUserId)) {
                 continue;
             }
@@ -156,19 +99,5 @@ public class UserService {
                 throw new DuplicateException("This phone number is already registered.");
             }
         }
-    }
-
-    private String normalizeEmail(String email) {
-        if (email == null || email.isBlank()) {
-            return null;
-        }
-        return email.trim().toLowerCase();
-    }
-
-    private String normalizePhone(String phone) {
-        if (phone == null || phone.isBlank()) {
-            return null;
-        }
-        return phone.trim().replace(" ", "").replace("-", "");
     }
 }
