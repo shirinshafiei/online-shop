@@ -10,7 +10,6 @@ import org.example.service.UserService;
 import org.example.service.port.PasswordHasher;
 import org.example.service.port.SessionManager;
 
-/** Creates demo data (one admin, one customer, categories and products) when the program starts. */
 public class DataSeeder {
 
     public static final String ADMIN_EMAIL = "admin@shop.com";

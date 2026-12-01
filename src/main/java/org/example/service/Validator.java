@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.regex.Pattern;
 import org.example.service.exception.ValidationException;
 
-/** Central place for validating user input. Every method throws {@link ValidationException}. */
 public final class Validator {
 
     private static final Pattern EMAIL_PATTERN =

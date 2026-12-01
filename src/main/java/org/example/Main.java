@@ -51,10 +51,7 @@ import org.example.service.port.ProductRepository;
 import org.example.service.port.StockChangeRepository;
 import org.example.service.port.UserRepository;
 
-/**
- * Entry point and the only place that knows the concrete classes: it picks the adapters (details),
- * hands them to the use-case services through their abstractions, loads demo data and starts the menu.
- */
+
 public class Main {
 
     public static void main(String[] args) {
