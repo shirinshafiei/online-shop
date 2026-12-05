@@ -1,4 +1,7 @@
-package org.example.service;
+package org.example.service.adapter;
+
+import org.example.service.port.PaymentGateway;
+import org.example.service.port.PaymentResult;
 
 import java.math.BigDecimal;
 import java.util.Random;

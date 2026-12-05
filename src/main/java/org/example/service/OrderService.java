@@ -2,10 +2,7 @@ package org.example.service;
 
 import java.math.BigDecimal;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import org.example.model.Address;
 import org.example.model.Cart;
@@ -17,24 +14,33 @@ import org.example.model.User;
 import org.example.service.exception.AccessDeniedException;
 import org.example.service.exception.NotFoundException;
 import org.example.service.exception.ValidationException;
+import org.example.service.port.AddressLookup;
+import org.example.service.port.CartProvider;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.OrderRepository;
+import org.example.service.port.PayableOrderStore;
+import org.example.service.port.PurchaseChecker;
 
-public class OrderService {
+/** Use cases about orders of the logged-in customer: checkout, shipping address, history, cancel. */
+public class OrderService implements PayableOrderStore, PurchaseChecker {
 
-    private final Map<Long, Order> orders = new LinkedHashMap<>();
-    private final AtomicLong idSequence = new AtomicLong();
-    private final CartService cartService;
-    private final UserService userService;
-    private final SessionContext session;
+    private final OrderRepository orders;
+    private final CartProvider carts;
+    private final AddressLookup addresses;
+    private final CurrentUserProvider session;
 
-    public OrderService(CartService cartService, UserService userService, SessionContext session) {
-        this.cartService = cartService;
-        this.userService = userService;
+    public OrderService(OrderRepository orders, CartProvider carts, AddressLookup addresses,
+                        CurrentUserProvider session) {
+        this.orders = orders;
+        this.carts = carts;
+        this.addresses = addresses;
         this.session = session;
     }
 
+    /** Turns the cart into an order that waits for payment. Prices are copied from the products. */
     public Order startCheckout() {
         User user = session.requireLogin();
-        Cart cart = cartService.getMyCart();
+        Cart cart = carts.getMyCart();
         if (cart.isEmpty()) {
             throw new ValidationException("Your cart is empty.");
         }
@@ -44,24 +50,23 @@ public class OrderService {
                         + "' is no longer available in the requested quantity.");
             }
         }
-        Order order = new Order(idSequence.incrementAndGet(), user);
+        Order order = new Order(orders.nextId(), user);
         for (CartItem item : cart.getItems()) {
             order.addItem(new OrderItem(item.getProduct(), item.getQuantity(), order));
         }
-        orders.put(order.getId(), order);
+        orders.save(order);
         return order;
     }
 
+    /** The address must belong to the logged-in user; a snapshot of it is stored in the order. */
     public Order selectShippingAddress(Long orderId, Long addressId) {
         Order order = requireOwnedOrder(orderId);
         if (order.getStatus() != OrderStatus.PENDING_PAYMENT) {
             throw new ValidationException("The address of this order can no longer be changed.");
         }
-        Address address = userService.listMyAddresses().stream()
-                .filter(candidate -> candidate.getId().equals(addressId))
-                .findFirst()
-                .orElseThrow(() -> new NotFoundException("Address not found."));
+        Address address = addresses.findMyAddress(addressId);
         order.setShippingAddress(address.toSnapshot());
+        orders.save(order);
         return order;
     }
 
@@ -71,7 +76,7 @@ public class OrderService {
 
     public List<Order> listMyOrders() {
         User user = session.requireLogin();
-        return orders.values().stream()
+        return orders.findAll().stream()
                 .filter(order -> order.getUser().getId().equals(user.getId()))
                 .sorted(Comparator.comparing(Order::getId).reversed())
                 .collect(Collectors.toList());
@@ -81,40 +86,36 @@ public class OrderService {
         return requireOwnedOrder(orderId);
     }
 
-    public List<Order> listAllOrders(OrderStatus status) {
-        session.requireAdmin();
-        return orders.values().stream()
-                .filter(order -> status == null || order.getStatus() == status)
-                .sorted(Comparator.comparing(Order::getId).reversed())
-                .collect(Collectors.toList());
-    }
-
     public void cancelOrder(Long orderId) {
         Order order = requireOwnedOrder(orderId);
         if (order.getStatus() != OrderStatus.PENDING_PAYMENT) {
             throw new ValidationException("Only an unpaid order can be cancelled.");
         }
         order.cancel();
+        orders.save(order);
     }
 
+    /** Called by the payment flow after a payment was confirmed (no login needed). */
+    @Override
     public void markOrderAsPaid(Long orderId) {
-        findById(orderId).markAsPaid();
+        Order order = findById(orderId);
+        order.markAsPaid();
+        orders.save(order);
     }
 
+    /** True when the user has a paid order (PAID or PROCESSING) that contains the product. */
+    @Override
     public boolean hasUserPurchased(Long userId, Long productId) {
-        return orders.values().stream()
+        return orders.findAll().stream()
                 .filter(order -> order.getUser().getId().equals(userId))
                 .filter(order -> order.getStatus() == OrderStatus.PAID || order.getStatus() == OrderStatus.PROCESSING)
                 .flatMap(order -> order.getItems().stream())
                 .anyMatch(item -> item.getProduct().getId().equals(productId));
     }
 
+    @Override
     public Order findById(Long orderId) {
-        Order order = orders.get(orderId);
-        if (order == null) {
-            throw new NotFoundException("Order not found.");
-        }
-        return order;
+        return orders.findById(orderId).orElseThrow(() -> new NotFoundException("Order not found."));
     }
 
     private Order requireOwnedOrder(Long orderId) {

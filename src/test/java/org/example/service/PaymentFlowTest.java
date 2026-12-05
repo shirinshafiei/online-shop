@@ -105,11 +105,11 @@ class PaymentFlowTest {
     @Test
     void onlyAdminsCanListAllOrdersAndFilterByStatus() {
         Order order = shop.checkoutWithAddress(1);
-        assertThrows(AccessDeniedException.class, () -> shop.orderService.listAllOrders(null));
+        assertThrows(AccessDeniedException.class, () -> shop.orderAdminService.listAllOrders(null));
         shop.loginAsAdmin();
-        assertEquals(1, shop.orderService.listAllOrders(null).size());
-        assertEquals(1, shop.orderService.listAllOrders(OrderStatus.PENDING_PAYMENT).size());
-        assertEquals(0, shop.orderService.listAllOrders(OrderStatus.PAID).size());
+        assertEquals(1, shop.orderAdminService.listAllOrders(null).size());
+        assertEquals(1, shop.orderAdminService.listAllOrders(OrderStatus.PENDING_PAYMENT).size());
+        assertEquals(0, shop.orderAdminService.listAllOrders(OrderStatus.PAID).size());
         assertEquals(OrderStatus.PENDING_PAYMENT, order.getStatus());
     }
 

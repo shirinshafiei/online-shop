@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="activity-diagram" name="4. Activity diagram - checkout and payment">
+    <mxGraphModel dx="5000" dy="2157" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="L1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#666666;verticalAlign=top;fontStyle=1;fontSize=15;opacity=60;" value="Customer (CLI: OrderCli / ConsoleIO)" vertex="1">
+          <mxGeometry height="3080" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#666666;verticalAlign=top;fontStyle=1;fontSize=15;opacity=60;" value="OrderService" vertex="1">
+          <mxGeometry height="3080" width="560" x="400" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#666666;verticalAlign=top;fontStyle=1;fontSize=15;opacity=60;" value="PaymentService (+ PaymentVerifier)" vertex="1">
+          <mxGeometry height="3080" width="560" x="980" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#666666;verticalAlign=top;fontStyle=1;fontSize=15;opacity=60;" value="PaymentGateway" vertex="1">
+          <mxGeometry height="3080" width="300" x="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#666666;verticalAlign=top;fontStyle=1;fontSize=15;opacity=60;" value="InventoryService / CartService" vertex="1">
+          <mxGeometry height="3080" width="300" x="1880" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="175" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="a_start" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Choose &quot;Start checkout from my cart&quot; (OrderCli.startCheckout)" vertex="1">
+          <mxGeometry height="52" width="280" x="50" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="a_login" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Require a logged-in user and read the user&#39;s cart (SessionContext, CartService.getMyCart)" vertex="1">
+          <mxGeometry height="63" width="250" x="425" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="d_cart" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="Cart is empty?" vertex="1">
+          <mxGeometry height="110" width="270" x="415" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cart" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#6c8ebf;" value="Reject with ValidationException &quot;Your cart is empty.&quot;" vertex="1">
+          <mxGeometry height="52" width="240" x="700" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="f_cart" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="803" y="513" as="geometry" />
+        </mxCell>
+        <mxCell id="a_avail" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Check every cart item: product is active and stock is enough" vertex="1">
+          <mxGeometry height="52" width="250" x="425" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="d_avail" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="All items still available?" vertex="1">
+          <mxGeometry height="110" width="270" x="415" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="e_avail" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#6c8ebf;" value="Reject with ValidationException &quot;item is no longer available&quot;" vertex="1">
+          <mxGeometry height="52" width="240" x="700" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="f_avail" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="803" y="763" as="geometry" />
+        </mxCell>
+        <mxCell id="a_order" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Create Order (PENDING_PAYMENT): one OrderItem per cart item with the current unit price; compute the total" vertex="1">
+          <mxGeometry height="63" width="250" x="425" y="789" as="geometry" />
+        </mxCell>
+        <mxCell id="o_order" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#555555;" value="order : Order [PENDING_PAYMENT]" vertex="1">
+          <mxGeometry height="44" width="230" x="435" y="918" as="geometry" />
+        </mxCell>
+        <mxCell id="a_addr" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Choose &quot;Choose shipping address&quot;: order id and address id (OrderCli.chooseShippingAddress)" vertex="1">
+          <mxGeometry height="63" width="280" x="50" y="969" as="geometry" />
+        </mxCell>
+        <mxCell id="d_addr" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="Order is the user&#39;s, unpaid, and address is one of the user&#39;s?" vertex="1">
+          <mxGeometry height="120" width="290" x="405" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="e_addr" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#6c8ebf;" value="Reject: AccessDenied / ValidationException / NotFoundException &quot;Address not found.&quot;" vertex="1">
+          <mxGeometry height="63" width="240" x="700" y="1089" as="geometry" />
+        </mxCell>
+        <mxCell id="f_addr" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="803" y="1213" as="geometry" />
+        </mxCell>
+        <mxCell id="a_snap" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Copy the address into an AddressSnapshot (Address.toSnapshot) and store it with Order.setShippingAddress" vertex="1">
+          <mxGeometry height="63" width="250" x="425" y="1229" as="geometry" />
+        </mxCell>
+        <mxCell id="a_pay" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Choose &quot;Pay for an order&quot; (OrderCli.payOrder)" vertex="1">
+          <mxGeometry height="52" width="280" x="50" y="1364" as="geometry" />
+        </mxCell>
+        <mxCell id="d_pay" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="Order belongs to the user and is payable?" vertex="1">
+          <mxGeometry height="115" width="280" x="990" y="1453" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pay" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#6c8ebf;" value="Reject: not your order / already paid / cancelled / no shipping address" vertex="1">
+          <mxGeometry height="52" width="240" x="1280" y="1484" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pay" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="1383" y="1598" as="geometry" />
+        </mxCell>
+        <mxCell id="a_payment" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Create Payment (PENDING) with amount = order total" vertex="1">
+          <mxGeometry height="52" width="250" x="1005" y="1634" as="geometry" />
+        </mxCell>
+        <mxCell id="a_charge" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Charge the amount (PaymentGateway.charge)" vertex="1">
+          <mxGeometry height="52" width="240" x="1590" y="1774" as="geometry" />
+        </mxCell>
+        <mxCell id="d_gate" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="Gateway reported success?" vertex="1">
+          <mxGeometry height="110" width="270" x="995" y="1875" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#6c8ebf;" value="Mark Payment FAILED; order stays PENDING_PAYMENT; return the payment to the CLI" vertex="1">
+          <mxGeometry height="63" width="240" x="1280" y="1899" as="geometry" />
+        </mxCell>
+        <mxCell id="f_gate" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="1383" y="2028" as="geometry" />
+        </mxCell>
+        <mxCell id="a_verify" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="PaymentVerifier checks: transaction id present, paid amount = order total, transaction not recorded before, order still payable, stock sufficient" vertex="1">
+          <mxGeometry height="78" width="270" x="995" y="2031" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ver" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="Verification passed?" vertex="1">
+          <mxGeometry height="110" width="270" x="995" y="2155" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ver" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#6c8ebf;" value="Mark Payment FAILED; reject with ValidationException and the reason" vertex="1">
+          <mxGeometry height="52" width="240" x="1280" y="2184" as="geometry" />
+        </mxCell>
+        <mxCell id="f_ver" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="1383" y="2268" as="geometry" />
+        </mxCell>
+        <mxCell id="a_psucc" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Mark Payment SUCCESSFUL and store the transaction id" vertex="1">
+          <mxGeometry height="52" width="250" x="1005" y="2324" as="geometry" />
+        </mxCell>
+        <mxCell id="o_pay" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#555555;" value="payment : Payment [SUCCESSFUL]" vertex="1">
+          <mxGeometry height="44" width="230" x="1285" y="2383" as="geometry" />
+        </mxCell>
+        <mxCell id="a_paid" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Mark the order PAID (OrderService.markOrderAsPaid)" vertex="1">
+          <mxGeometry height="52" width="250" x="425" y="2444" as="geometry" />
+        </mxCell>
+        <mxCell id="a_stock" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Deduct the stock of every product and log a StockChangeRecord" vertex="1">
+          <mxGeometry height="52" width="240" x="1910" y="2564" as="geometry" />
+        </mxCell>
+        <mxCell id="a_sold" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Increase the sold count of every product" vertex="1">
+          <mxGeometry height="52" width="250" x="1005" y="2684" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cart" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Clear the customer&#39;s cart (CartService.clearCartOfUser)" vertex="1">
+          <mxGeometry height="52" width="240" x="1910" y="2804" as="geometry" />
+        </mxCell>
+        <mxCell id="a_show" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Show &quot;Payment successful&quot; with the transaction id" vertex="1">
+          <mxGeometry height="52" width="280" x="50" y="2894" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="173" y="2983" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_start" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="a_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="a_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_cart" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="d_cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e_cart" value="[cart is empty]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="e_cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f_cart" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="d_cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_avail" value="[cart has items]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="a_avail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_avail" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="1" source="d_avail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e_avail" value="[some item unavailable]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="e_avail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f_avail" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="d_avail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_order" value="[all available]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="a_order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="o_order" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="o_order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_addr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="a_addr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="d_addr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" edge="1" parent="1" source="d_addr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e_addr" value="[not valid]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" edge="1" parent="1" source="e_addr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f_addr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16" edge="1" parent="1" source="d_addr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_snap" value="[valid]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f17" edge="1" parent="1" source="a_snap" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_pay" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f18" edge="1" parent="1" source="a_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_pay" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f19" edge="1" parent="1" source="d_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e_pay" value="[not allowed]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f20" edge="1" parent="1" source="e_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f_pay" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f21" edge="1" parent="1" source="d_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_payment" value="[allowed]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f22" edge="1" parent="1" source="a_payment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_charge" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f23" edge="1" parent="1" source="a_charge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_gate" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f24" edge="1" parent="1" source="d_gate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e_gate" value="[failure]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f25" edge="1" parent="1" source="e_gate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f_gate" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f26" edge="1" parent="1" source="d_gate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_verify" value="[success]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f27" edge="1" parent="1" source="a_verify" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_ver" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f28" edge="1" parent="1" source="d_ver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e_ver" value="[problem found]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f29" edge="1" parent="1" source="e_ver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f_ver" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f30" edge="1" parent="1" source="d_ver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_psucc" value="[ok]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f31" edge="1" parent="1" source="a_psucc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="o_pay" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f32" edge="1" parent="1" source="a_psucc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_paid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f33" edge="1" parent="1" source="a_paid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_stock" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f34" edge="1" parent="1" source="a_stock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_sold" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f35" edge="1" parent="1" source="a_sold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_cart" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f36" edge="1" parent="1" source="a_cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_show" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f37" edge="1" parent="1" source="a_show" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fillColor=#fffde7;strokeColor=#999999;spacing=8;size=14;" value="&lt;b&gt;Activity diagram: checkout and payment of an order&lt;/b&gt; (OrderCli -&gt; OrderService -&gt; PaymentService -&gt; PaymentGateway, InventoryService, CartService)&lt;br&gt;Black dot = start, rounded boxes = actions, diamonds = decisions, white boxes = objects passed between actions, circle with dot = end of the activity (one end per outcome).&lt;br&gt;Red boxes are error outcomes: the service throws a ServiceException and the CLI prints its message (ConsoleIO.runSafely). After a failed payment the customer can choose &quot;Pay for an order&quot; again." vertex="1">
+          <mxGeometry height="130" width="1900" y="-190" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

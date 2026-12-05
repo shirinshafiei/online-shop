@@ -57,8 +57,8 @@ class AuthServiceTest {
 
     @Test
     void passwordCanBeResetWithTheCode() {
-        String code = shop.authService.requestPasswordReset("sara@test.com");
-        shop.authService.resetPassword(code, "newsecret");
+        String code = shop.passwordResetService.requestPasswordReset("sara@test.com");
+        shop.passwordResetService.resetPassword(code, "newsecret");
         shop.authService.login("sara@test.com", "newsecret");
         assertEquals("Sara", shop.session.getCurrentUser().getName());
     }

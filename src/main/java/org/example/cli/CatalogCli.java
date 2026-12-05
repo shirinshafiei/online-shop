@@ -6,18 +6,20 @@ import org.example.model.Category;
 import org.example.model.Product;
 import org.example.model.ProductSortOption;
 import org.example.service.CategoryService;
-import org.example.service.ProductService;
+import org.example.service.ProductCatalogService;
+import org.example.service.ProductFilter;
 import org.example.service.ReviewService;
 
+/** Console screens for browsing categories and products. */
 public class CatalogCli {
 
-    private final ProductService productService;
+    private final ProductCatalogService productService;
     private final CategoryService categoryService;
     private final ReviewService reviewService;
     private final ConsoleIO io;
     private final ConsoleFormatter formatter;
 
-    public CatalogCli(ProductService productService, CategoryService categoryService,
+    public CatalogCli(ProductCatalogService productService, CategoryService categoryService,
                       ReviewService reviewService, ConsoleIO io, ConsoleFormatter formatter) {
         this.productService = productService;
         this.categoryService = categoryService;
@@ -49,8 +51,8 @@ public class CatalogCli {
         String brand = io.readLine("Brand: ");
         Integer minRating = io.readOptionalInt("Minimum rating (1-5): ");
         boolean inStockOnly = io.readYesNo("Only products in stock?");
-        List<Product> result = productService.filter(productService.listActiveProducts(), categoryId,
-                minPrice, maxPrice, brand.isEmpty() ? null : brand, minRating, inStockOnly);
+        ProductFilter filter = new ProductFilter(categoryId, minPrice, maxPrice, brand, minRating, inStockOnly);
+        List<Product> result = productService.filter(productService.listActiveProducts(), filter);
         printProducts(result);
     }
 

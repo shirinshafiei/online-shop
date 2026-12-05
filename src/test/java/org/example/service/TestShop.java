@@ -7,6 +7,17 @@ import org.example.model.Order;
 import org.example.model.Product;
 import org.example.model.User;
 import org.example.model.UserRole;
+import org.example.service.adapter.InMemoryCartRepository;
+import org.example.service.adapter.InMemoryCategoryRepository;
+import org.example.service.adapter.InMemoryOrderRepository;
+import org.example.service.adapter.InMemoryPaymentRepository;
+import org.example.service.adapter.InMemoryProductRepository;
+import org.example.service.adapter.InMemoryStockChangeRepository;
+import org.example.service.adapter.InMemoryUserRepository;
+import org.example.service.adapter.Pbkdf2PasswordHasher;
+import org.example.service.port.PasswordHasher;
+import org.example.service.port.PaymentGateway;
+import org.example.service.port.PaymentResult;
 
 /** Builds a complete in-memory shop for tests. The payment gateway is a controllable stub. */
 class TestShop {
@@ -28,18 +39,27 @@ class TestShop {
     }
 
     final SessionContext session = new SessionContext();
-    final PasswordHasher hasher = new PasswordHasher();
+    final PasswordHasher hasher = new Pbkdf2PasswordHasher();
     final StubGateway gateway = new StubGateway();
-    final UserService userService = new UserService(session);
+    final InMemoryUserRepository users = new InMemoryUserRepository();
+    final InMemoryProductRepository products = new InMemoryProductRepository();
+    final InMemoryPaymentRepository payments = new InMemoryPaymentRepository();
+    final UserService userService = new UserService(users, session);
+    final AddressService addressService = new AddressService(users, session);
     final AuthService authService = new AuthService(userService, hasher, session);
-    final CategoryService categoryService = new CategoryService(session);
-    final ProductService productService = new ProductService(categoryService, session);
-    final CartService cartService = new CartService(productService, session);
-    final OrderService orderService = new OrderService(cartService, userService, session);
-    final InventoryService inventoryService = new InventoryService(productService, session);
-    final PaymentService paymentService =
-            new PaymentService(orderService, inventoryService, cartService, gateway, session);
-    final ReviewService reviewService = new ReviewService(productService, orderService, session);
+    final PasswordResetService passwordResetService = new PasswordResetService(userService, hasher);
+    final CategoryService categoryService = new CategoryService(new InMemoryCategoryRepository(), session);
+    final ProductService productService = new ProductService(products, categoryService, session);
+    final ProductCatalogService catalogService = new ProductCatalogService(products, categoryService, session);
+    final CartService cartService = new CartService(new InMemoryCartRepository(), productService, session);
+    final InMemoryOrderRepository orders = new InMemoryOrderRepository();
+    final OrderService orderService = new OrderService(orders, cartService, addressService, session);
+    final OrderAdminService orderAdminService = new OrderAdminService(orders, session);
+    final InventoryService inventoryService =
+            new InventoryService(new InMemoryStockChangeRepository(), products, session);
+    final PaymentService paymentService = new PaymentService(payments, gateway, orderService, inventoryService,
+            cartService, new PaymentVerifier(payments), session);
+    final ReviewService reviewService = new ReviewService(products, orderService, session);
 
     final User admin;
     final User customer;
@@ -55,7 +75,7 @@ class TestShop {
                 category.getId(), "Brand");
         session.logout();
         session.login(customer);
-        address = userService.addMyAddress("Home", "Sara", "09123456789", "Iran", "Tehran", "Street 1",
+        address = addressService.addMyAddress("Home", "Sara", "09123456789", "Iran", "Tehran", "Street 1",
                 "12345", true);
         session.logout();
     }

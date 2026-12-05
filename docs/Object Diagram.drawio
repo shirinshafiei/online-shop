@@ -1,0 +1,131 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="object-diagram" name="3. Object diagram">
+    <mxGraphModel dx="1900" dy="927" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TITLE" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=15;" value="&lt;b&gt;Object diagram&lt;/b&gt; - state of the shop after &quot;Demo Customer&quot; paid for 2 Laptops and 1 Mouse and then reviewed the laptop&lt;br&gt;Every object is an instance of a class in the class diagram; every link is an instance of an association in the class diagram." vertex="1">
+          <mxGeometry height="60" width="1900" x="40" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="cart" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;cart : Cart&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;items = { }" vertex="1">
+          <mxGeometry height="76" width="320" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;customer : User&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 2&lt;br&gt;name = &amp;quot;Demo Customer&amp;quot;&lt;br&gt;email = &amp;quot;customer@shop.com&amp;quot;&lt;br&gt;phoneNumber = &amp;quot;09123456789&amp;quot;&lt;br&gt;passwordHash = &amp;quot;&amp;lt;salt&amp;gt;:&amp;lt;PBKDF2 hash&amp;gt;&amp;quot;&lt;br&gt;role = CUSTOMER&lt;br&gt;active = true" vertex="1">
+          <mxGeometry height="156" width="320" x="40" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;home : Address&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;title = &amp;quot;Home&amp;quot;&lt;br&gt;recipientName = &amp;quot;Demo Customer&amp;quot;&lt;br&gt;phoneNumber = &amp;quot;09123456789&amp;quot;&lt;br&gt;country = &amp;quot;Iran&amp;quot;&lt;br&gt;city = &amp;quot;Tehran&amp;quot;&lt;br&gt;addressLine = &amp;quot;Valiasr St. 10&amp;quot;&lt;br&gt;postalCode = &amp;quot;1234567890&amp;quot;&lt;br&gt;isDefault = true" vertex="1">
+          <mxGeometry height="188" width="320" x="40" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="review1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;review1 : Review&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;text = &amp;quot;Fast and reliable laptop.&amp;quot;&lt;br&gt;rating = 5&lt;br&gt;createdAt = 2026-11-24T10:42" vertex="1">
+          <mxGeometry height="108" width="320" x="40" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="payment1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;payment1 : Payment&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;amount = 2425.50&lt;br&gt;status = SUCCESSFUL&lt;br&gt;transactionId = &amp;quot;TX-3f2a9c71&amp;quot;&lt;br&gt;createdAt = 2026-11-24T10:31&lt;br&gt;paidAt = 2026-11-24T10:31" vertex="1">
+          <mxGeometry height="140" width="320" x="470" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="order1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;order1 : Order&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;status = PAID&lt;br&gt;createdAt = 2026-11-24T10:30&lt;br&gt;totalAmount = 2425.50" vertex="1">
+          <mxGeometry height="108" width="320" x="470" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="shipTo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#fff2cc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;shipTo : AddressSnapshot&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;recipientName = &amp;quot;Demo Customer&amp;quot;&lt;br&gt;phoneNumber = &amp;quot;09123456789&amp;quot;&lt;br&gt;country = &amp;quot;Iran&amp;quot;&lt;br&gt;city = &amp;quot;Tehran&amp;quot;&lt;br&gt;addressLine = &amp;quot;Valiasr St. 10&amp;quot;&lt;br&gt;postalCode = &amp;quot;1234567890&amp;quot;" vertex="1">
+          <mxGeometry height="140" width="320" x="470" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="item2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;item2 : OrderItem&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;unitPrice = 25.50&lt;br&gt;quantity = 1" vertex="1">
+          <mxGeometry height="76" width="300" x="900" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="item1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;item1 : OrderItem&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;unitPrice = 1200.00&lt;br&gt;quantity = 2" vertex="1">
+          <mxGeometry height="76" width="300" x="900" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="mouse" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;mouse : Product&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 2&lt;br&gt;name = &amp;quot;Wireless Mouse&amp;quot;&lt;br&gt;price = 25.50&lt;br&gt;stock = 49&lt;br&gt;active = true&lt;br&gt;brand = &amp;quot;TechBrand&amp;quot;&lt;br&gt;soldCount = 1" vertex="1">
+          <mxGeometry height="156" width="320" x="1330" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;laptop : Product&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;name = &amp;quot;Laptop Pro 15&amp;quot;&lt;br&gt;price = 1200.00&lt;br&gt;stock = 8&lt;br&gt;active = true&lt;br&gt;brand = &amp;quot;TechBrand&amp;quot;&lt;br&gt;soldCount = 2" vertex="1">
+          <mxGeometry height="156" width="320" x="1330" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="electronics" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#dae8fc;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;electronics : Category&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;name = &amp;quot;Electronics&amp;quot;&lt;br&gt;active = true" vertex="1">
+          <mxGeometry height="92" width="300" x="1760" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;inventory : InventoryService&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;logs = stockLog" vertex="1">
+          <mxGeometry height="60" width="300" x="900" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="stockLog" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;stockLog : InMemoryStockChangeRepository&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;items = { 1 -&amp;gt; record1, 2 -&amp;gt; record2 }" vertex="1">
+          <mxGeometry height="60" width="300" x="900" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="record1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;record1 : StockChangeRecord&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 1&lt;br&gt;productId = 1&lt;br&gt;changeAmount = -2&lt;br&gt;stockBefore = 10&lt;br&gt;stockAfter = 8&lt;br&gt;reason = &amp;quot;Order #1 was paid&amp;quot;&lt;br&gt;changedByUserId = 2" vertex="1">
+          <mxGeometry height="156" width="320" x="470" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="record2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;u&gt;&lt;b&gt;record2 : StockChangeRecord&lt;/b&gt;&lt;/u&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;id = 2&lt;br&gt;productId = 2&lt;br&gt;changeAmount = -1&lt;br&gt;stockBefore = 50&lt;br&gt;stockAfter = 49&lt;br&gt;reason = &amp;quot;Order #1 was paid&amp;quot;&lt;br&gt;changedByUserId = 2" vertex="1">
+          <mxGeometry height="156" width="320" x="470" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" edge="1" parent="1" source="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cart" value="&lt;u&gt;has cart&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" edge="1" parent="1" source="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="home" value="&lt;u&gt;has address&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" edge="1" parent="1" source="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="order1" value="&lt;u&gt;placed&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" edge="1" parent="1" source="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="review1" value="&lt;u&gt;wrote&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="10" y="338" />
+              <mxPoint x="10" y="1064" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l5" edge="1" parent="1" source="order1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="payment1" value="&lt;u&gt;paid by&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" edge="1" parent="1" source="order1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="shipTo" value="&lt;u&gt;ships to&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l7" edge="1" parent="1" source="order1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="item1" value="&lt;u&gt;contains&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8" edge="1" parent="1" source="order1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="item2" value="&lt;u&gt;contains&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l9" edge="1" parent="1" source="item1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="laptop" value="&lt;u&gt;is for&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l10" edge="1" parent="1" source="item2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mouse" value="&lt;u&gt;is for&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l11" edge="1" parent="1" source="laptop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="electronics" value="&lt;u&gt;belongs to&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l12" edge="1" parent="1" source="mouse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="electronics" value="&lt;u&gt;belongs to&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l13" edge="1" parent="1" source="laptop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="review1" value="&lt;u&gt;has review&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="1330" />
+              <mxPoint x="200" y="1330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l14" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="shipTo" value="«copy»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l15" edge="1" parent="1" source="inventory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="stockLog" value="&lt;u&gt;uses&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l16" edge="1" parent="1" source="stockLog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="record1" value="&lt;u&gt;stores&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l17" edge="1" parent="1" source="stockLog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="record2" value="&lt;u&gt;stores&lt;/u&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fillColor=#fffde7;strokeColor=#999999;spacing=8;size=14;" value="&lt;b&gt;Constraint (OCL)&lt;/b&gt;&lt;br&gt;context Order inv:&lt;br&gt;self.totalAmount = self.items-&gt;collect(i | i.unitPrice * i.quantity)-&gt;sum()&lt;br&gt;and the Payment amount equals the order total: payment1.amount = order1.totalAmount" vertex="1">
+          <mxGeometry height="130" width="560" x="40" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fillColor=#fffde7;strokeColor=#999999;spacing=8;size=14;" value="&lt;b&gt;Reading the snapshot&lt;/b&gt;&lt;br&gt;The cart is empty because a successful payment clears it (CartService.clearCartOfUser). The stock of laptop and mouse dropped from 10 to 8 and from 50 to 49, and soldCount grew by the paid quantities." vertex="1">
+          <mxGeometry height="130" width="560" x="640" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fillColor=#fffde7;strokeColor=#999999;spacing=8;size=14;" value="&lt;b&gt;About shipTo and record1/record2&lt;/b&gt;&lt;br&gt;shipTo is an immutable copy of &quot;home&quot; made by Address.toSnapshot(); later edits of &quot;home&quot; do not change the order. A StockChangeRecord stores the product id as a number, so it has no link to the Product object." vertex="1">
+          <mxGeometry height="130" width="600" x="1240" y="1400" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
