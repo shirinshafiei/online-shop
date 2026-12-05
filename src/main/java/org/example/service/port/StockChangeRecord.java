@@ -1,7 +1,8 @@
-package org.example.service;
+package org.example.service.port;
 
 import java.time.LocalDateTime;
 
+/** One entry of the stock history: who changed the stock of which product, by how much and why. */
 public class StockChangeRecord {
 
     private final Long id;

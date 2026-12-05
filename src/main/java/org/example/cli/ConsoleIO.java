@@ -1,62 +1,66 @@
 package org.example.cli;
 
-import java.math.BigDecimal;
-import java.util.NoSuchElementException;
-import java.util.Scanner;
 import org.example.service.exception.ServiceException;
 
-public class ConsoleIO {
+import java.math.BigDecimal;
 
-    private final Scanner scanner = new Scanner(System.in);
+/**
+ * The keyboard and the terminal as the CLI classes see them. Only {@link #readLine(String)} and
+ * {@link #println(String)} depend on the real console; everything else is built on top of them, so
+ * the CLI can be tested with a fake console (Dependency-Inversion Principle).
+ */
+public interface ConsoleIO {
 
-    public String readLine(String prompt) {
-        System.out.print(prompt);
-        if (!scanner.hasNextLine()) {
-            throw new NoSuchElementException("End of input");
-        }
-        return scanner.nextLine().trim();
+    /**
+     * Prints the prompt and returns the trimmed line.
+     * Throws NoSuchElementException when the input has ended.
+     */
+    String readLine(String prompt);
+
+    void println(String message);
+
+    default void printError(String message) {
+        println("Error: " + message);
     }
 
-    public String readLineOrKeep(String prompt, String current) {
+    /** Shows the current value in brackets; pressing Enter keeps it. */
+    default String readLineOrKeep(String prompt, String current) {
         String shown = current == null ? "" : current;
         String input = readLine(prompt + " [" + shown + "]: ");
         return input.isEmpty() ? current : input;
     }
 
-    public int readInt(String prompt) {
+    default int readInt(String prompt) {
         while (true) {
-            String input = readLine(prompt);
             try {
-                return Integer.parseInt(input);
+                return Integer.parseInt(readLine(prompt));
             } catch (NumberFormatException e) {
                 printError("Please enter a whole number.");
             }
         }
     }
 
-    public long readLong(String prompt) {
+    default long readLong(String prompt) {
         while (true) {
-            String input = readLine(prompt);
             try {
-                return Long.parseLong(input);
+                return Long.parseLong(readLine(prompt));
             } catch (NumberFormatException e) {
                 printError("Please enter a whole number.");
             }
         }
     }
 
-    public BigDecimal readMoney(String prompt) {
+    default BigDecimal readMoney(String prompt) {
         while (true) {
-            String input = readLine(prompt);
             try {
-                return new BigDecimal(input);
+                return new BigDecimal(readLine(prompt));
             } catch (NumberFormatException e) {
                 printError("Please enter a valid amount, for example 19.99.");
             }
         }
     }
 
-    public boolean readYesNo(String prompt) {
+    default boolean readYesNo(String prompt) {
         while (true) {
             String input = readLine(prompt + " (y/n): ").toLowerCase();
             if (input.equals("y") || input.equals("yes")) {
@@ -69,7 +73,8 @@ public class ConsoleIO {
         }
     }
 
-    public Long readOptionalLong(String prompt) {
+    /** Returns null when the user just presses Enter. */
+    default Long readOptionalLong(String prompt) {
         while (true) {
             String input = readLine(prompt);
             if (input.isEmpty()) {
@@ -83,7 +88,8 @@ public class ConsoleIO {
         }
     }
 
-    public Integer readOptionalInt(String prompt) {
+    /** Returns null when the user just presses Enter. */
+    default Integer readOptionalInt(String prompt) {
         while (true) {
             String input = readLine(prompt);
             if (input.isEmpty()) {
@@ -97,7 +103,8 @@ public class ConsoleIO {
         }
     }
 
-    public BigDecimal readOptionalMoney(String prompt) {
+    /** Returns null when the user just presses Enter. */
+    default BigDecimal readOptionalMoney(String prompt) {
         while (true) {
             String input = readLine(prompt);
             if (input.isEmpty()) {
@@ -111,15 +118,19 @@ public class ConsoleIO {
         }
     }
 
-    public void println(String message) {
-        System.out.println(message);
+    /** Prints a numbered menu (0 is the zero label) and returns the number the user typed. */
+    default int askChoice(String title, String zeroLabel, String... labels) {
+        println("");
+        println("--- " + title + " ---");
+        for (int i = 0; i < labels.length; i++) {
+            println((i + 1) + ". " + labels[i]);
+        }
+        println("0. " + zeroLabel);
+        return readInt("Choose: ");
     }
 
-    public void printError(String message) {
-        System.out.println("Error: " + message);
-    }
-
-    public void runSafely(Runnable action) {
+    /** Runs a menu action and prints the message of any business error instead of crashing. */
+    default void runSafely(Runnable action) {
         try {
             action.run();
         } catch (ServiceException | IllegalArgumentException | IllegalStateException e) {

@@ -1,7 +1,8 @@
-package org.example.service;
+package org.example.service.port;
 
 import java.math.BigDecimal;
 
+/** The answer of the payment gateway for one charge request. */
 public class PaymentResult {
 
     private final String transactionId;

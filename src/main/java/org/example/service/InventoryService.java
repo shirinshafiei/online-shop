@@ -1,35 +1,40 @@
 package org.example.service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.stream.Collectors;
 import org.example.model.Order;
 import org.example.model.OrderItem;
 import org.example.model.Product;
 import org.example.model.User;
+import org.example.service.exception.NotFoundException;
 import org.example.service.exception.ValidationException;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.ProductRepository;
+import org.example.service.port.StockChangeRecord;
+import org.example.service.port.StockChangeRepository;
+import org.example.service.port.StockDeduction;
 
 /** Use cases about stock: admin stock view and changes, automatic deduction, and the stock history. */
-public class InventoryService {
+public class InventoryService implements StockDeduction {
 
     private static final int MAX_REASON_LENGTH = 200;
 
-    private final List<StockChangeRecord> logs = new ArrayList<>();
-    private final AtomicLong idSequence = new AtomicLong();
-    private final ProductService productService;
-    private final SessionContext session;
+    private final StockChangeRepository logs;
+    private final ProductRepository products;
+    private final CurrentUserProvider session;
 
-    public InventoryService(ProductService productService, SessionContext session) {
-        this.productService = productService;
+    public InventoryService(StockChangeRepository logs, ProductRepository products, CurrentUserProvider session) {
+        this.logs = logs;
+        this.products = products;
         this.session = session;
     }
 
+    /** Admin only: every product, including inactive ones. */
     public List<Product> viewInventory() {
         session.requireAdmin();
-        return productService.listAllProducts();
+        return products.findAll();
     }
 
+    /** Admin only. A positive amount increases stock, a negative one decreases it (never below zero). */
     public StockChangeRecord adjustStock(Long productId, int changeAmount, String reason) {
         User admin = session.requireAdmin();
         if (changeAmount == 0) {
@@ -37,7 +42,7 @@ public class InventoryService {
         }
         Validator.requireNotBlank(reason, "Reason");
         Validator.requireMaxLength(reason, MAX_REASON_LENGTH, "Reason");
-        Product product = productService.findById(productId);
+        Product product = requireProduct(productId);
         int stockBefore = product.getStock();
         if (stockBefore + changeAmount < 0) {
             throw new ValidationException("Stock cannot become negative. Current stock: " + stockBefore + ".");
@@ -47,32 +52,39 @@ public class InventoryService {
         } else {
             product.decreaseStock(-changeAmount);
         }
+        products.save(product);
         return record(product, changeAmount, stockBefore, reason.trim(), admin.getId());
     }
 
+    /** Called by the payment flow (no login needed): reduces the stock of every product in the order. */
+    @Override
     public void deductStockForOrder(Order order) {
         for (OrderItem item : order.getItems()) {
             Product product = item.getProduct();
             int stockBefore = product.getStock();
             product.decreaseStock(item.getQuantity());
+            products.save(product);
             record(product, -item.getQuantity(), stockBefore, "Order #" + order.getId() + " was paid",
                     order.getUser().getId());
         }
     }
 
+    /** Admin only. */
     public List<StockChangeRecord> getStockHistory(Long productId) {
         session.requireAdmin();
-        productService.findById(productId);
-        return logs.stream()
-                .filter(log -> log.getProductId().equals(productId))
-                .collect(Collectors.toList());
+        requireProduct(productId);
+        return logs.findByProductId(productId);
+    }
+
+    private Product requireProduct(Long productId) {
+        return products.findById(productId).orElseThrow(() -> new NotFoundException("Product not found."));
     }
 
     private StockChangeRecord record(Product product, int changeAmount, int stockBefore,
                                      String reason, Long changedByUserId) {
-        StockChangeRecord record = new StockChangeRecord(idSequence.incrementAndGet(), product.getId(),
+        StockChangeRecord record = new StockChangeRecord(logs.nextId(), product.getId(),
                 changeAmount, stockBefore, product.getStock(), reason, changedByUserId);
-        logs.add(record);
+        logs.save(record);
         return record;
     }
 }

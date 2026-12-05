@@ -1,8 +1,7 @@
 package org.example.service;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.List;
+import java.util.Optional;
 import org.example.model.Order;
 import org.example.model.OrderItem;
 import org.example.model.OrderStatus;
@@ -12,81 +11,99 @@ import org.example.model.User;
 import org.example.service.exception.AccessDeniedException;
 import org.example.service.exception.NotFoundException;
 import org.example.service.exception.ValidationException;
+import org.example.service.port.CartCleaner;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.PayableOrderStore;
+import org.example.service.port.PaymentGateway;
+import org.example.service.port.PaymentRepository;
+import org.example.service.port.PaymentResult;
+import org.example.service.port.StockDeduction;
 
+/** Use cases about paying for an order and confirming the payment result from the gateway. */
 public class PaymentService {
 
-    private final Map<Long, Payment> payments = new LinkedHashMap<>();
-    private final AtomicLong idSequence = new AtomicLong();
-    private final OrderService orderService;
-    private final InventoryService inventoryService;
-    private final CartService cartService;
+    private final PaymentRepository payments;
     private final PaymentGateway gateway;
-    private final SessionContext session;
+    private final PayableOrderStore orders;
+    private final StockDeduction stock;
+    private final CartCleaner carts;
+    private final PaymentVerifier verifier;
+    private final CurrentUserProvider session;
 
-    public PaymentService(OrderService orderService, InventoryService inventoryService,
-                          CartService cartService, PaymentGateway gateway, SessionContext session) {
-        this.orderService = orderService;
-        this.inventoryService = inventoryService;
-        this.cartService = cartService;
+    public PaymentService(PaymentRepository payments, PaymentGateway gateway, PayableOrderStore orders,
+                          StockDeduction stock, CartCleaner carts, PaymentVerifier verifier,
+                          CurrentUserProvider session) {
+        this.payments = payments;
         this.gateway = gateway;
+        this.orders = orders;
+        this.stock = stock;
+        this.carts = carts;
+        this.verifier = verifier;
         this.session = session;
     }
 
+    /**
+     * Pays the order. The amount is always the order total, never user input.
+     * After a failed attempt the same method can be called again to retry.
+     */
     public Payment payForOrder(Long orderId) {
         User user = session.requireLogin();
-        Order order = orderService.findById(orderId);
+        Order order = orders.findById(orderId);
         if (!order.getUser().getId().equals(user.getId())) {
             throw new AccessDeniedException("This order does not belong to you.");
         }
         requirePayable(order);
-        Payment payment = new Payment(idSequence.incrementAndGet(), order, order.getTotalAmount());
-        payments.put(payment.getId(), payment);
+        Payment payment = new Payment(payments.nextId(), order, order.getTotalAmount());
+        payments.save(payment);
         PaymentResult result = gateway.charge(order.getId(), payment.getAmount());
         return confirmPayment(payment.getId(), result);
     }
 
-
+    /**
+     * Checks the gateway result with the {@link PaymentVerifier}. Only an accepted payment changes
+     * the order to PAID, reduces the stock and empties the cart.
+     */
     public Payment confirmPayment(Long paymentId, PaymentResult result) {
-        Payment payment = findPayment(paymentId);
+        Payment payment = payments.findById(paymentId)
+                .orElseThrow(() -> new NotFoundException("Payment not found."));
         if (payment.getStatus() != PaymentStatus.PENDING) {
             throw new ValidationException("This payment has already been processed.");
         }
         if (result == null || !result.isSuccess()) {
             payment.markAsFailed();
+            payments.save(payment);
             return payment;
         }
         Order order = payment.getOrder();
-        String problem = findProblem(order, result);
-        if (problem != null) {
+        Optional<String> problem = verifier.findProblem(order, result);
+        if (problem.isPresent()) {
             payment.markAsFailed();
-            throw new ValidationException(problem);
+            payments.save(payment);
+            throw new ValidationException(problem.get());
         }
         payment.markAsSuccessful(result.getTransactionId());
-        orderService.markOrderAsPaid(order.getId());
-        inventoryService.deductStockForOrder(order);
+        payments.save(payment);
+        orders.markOrderAsPaid(order.getId());
+        stock.deductStockForOrder(order);
         for (OrderItem item : order.getItems()) {
             item.getProduct().increaseSoldCount(item.getQuantity());
         }
-        cartService.clearCartOfUser(order.getUser().getId());
+        carts.clearCartOfUser(order.getUser().getId());
         return payment;
     }
 
+    /** Status of the latest payment attempt of the order (owner or admin only). */
     public PaymentStatus getPaymentStatus(Long orderId) {
         User user = session.requireLogin();
-        Order order = orderService.findById(orderId);
+        Order order = orders.findById(orderId);
         if (!user.isAdmin() && !order.getUser().getId().equals(user.getId())) {
             throw new AccessDeniedException("This order does not belong to you.");
         }
-        Payment latest = null;
-        for (Payment payment : payments.values()) {
-            if (payment.getOrder().getId().equals(orderId)) {
-                latest = payment;
-            }
-        }
-        if (latest == null) {
+        List<Payment> attempts = payments.findByOrderId(orderId);
+        if (attempts.isEmpty()) {
             throw new NotFoundException("No payment has been attempted for this order yet.");
         }
-        return latest.getStatus();
+        return attempts.get(attempts.size() - 1).getStatus();
     }
 
     private void requirePayable(Order order) {
@@ -99,39 +116,5 @@ public class PaymentService {
         if (!order.isPayable()) {
             throw new ValidationException("Please choose a shipping address before paying.");
         }
-    }
-
-    private String findProblem(Order order, PaymentResult result) {
-        if (result.getTransactionId() == null || result.getTransactionId().isBlank()) {
-            return "The gateway did not return a transaction id.";
-        }
-        if (result.getPaidAmount() == null || result.getPaidAmount().compareTo(order.getTotalAmount()) != 0) {
-            return "The paid amount does not match the order amount.";
-        }
-        if (isTransactionRecorded(result.getTransactionId())) {
-            return "This transaction has already been recorded.";
-        }
-        if (!order.isPayable()) {
-            return "This order can no longer be paid.";
-        }
-        for (OrderItem item : order.getItems()) {
-            if (!item.getProduct().isAvailable(item.getQuantity())) {
-                return "'" + item.getProduct().getName() + "' is no longer available in the requested quantity.";
-            }
-        }
-        return null;
-    }
-
-    private boolean isTransactionRecorded(String transactionId) {
-        return payments.values().stream()
-                .anyMatch(payment -> payment.isSuccessful() && transactionId.equals(payment.getTransactionId()));
-    }
-
-    private Payment findPayment(Long paymentId) {
-        Payment payment = payments.get(paymentId);
-        if (payment == null) {
-            throw new NotFoundException("Payment not found.");
-        }
-        return payment;
     }
 }

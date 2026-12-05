@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="component-diagram" name="5. Component diagram">
+    <mxGraphModel dx="5239" dy="2100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="CLI" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontStyle=1;fontSize=16;fillColor=#fcfcfc;strokeColor=#666666;" value="«subsystem» CLI layer (package org.example.cli)" vertex="1">
+          <mxGeometry height="660" width="1800" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="MENU" parent="CLI" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#ffe6cc;" value="«component»&lt;br&gt;&lt;b&gt;Menus&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;MainMenu, Menu (interface), GuestMenu, CustomerMenu, AdminMenu, CatalogMenu" vertex="1">
+          <mxGeometry height="110" width="680" x="560" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="SCREENS_C" parent="CLI" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#ffe6cc;" value="«component»&lt;br&gt;&lt;b&gt;Customer screens&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;AuthCli, ProfileCli, CatalogCli,&lt;br&gt;CartCli, OrderCli, ReviewCli" vertex="1">
+          <mxGeometry height="130" width="560" x="100" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="SCREENS_A" parent="CLI" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#ffe6cc;" value="«component»&lt;br&gt;&lt;b&gt;Admin screens&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;AdminCli" vertex="1">
+          <mxGeometry height="110" width="500" x="1150" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="CONSOLE" parent="CLI" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#ffe6cc;" value="«component»&lt;br&gt;&lt;b&gt;Console I/O&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;ConsoleIO (interface), ScannerConsoleIO, ConsoleFormatter&lt;br&gt;&lt;i&gt;provides: ConsoleIO&lt;/i&gt;" vertex="1">
+          <mxGeometry height="130" width="600" x="600" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="SVC" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontStyle=1;fontSize=16;fillColor=#fcfcfc;strokeColor=#666666;" value="«subsystem» Service layer: use cases (package org.example.service)" vertex="1">
+          <mxGeometry height="700" width="1800" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="SEC" parent="SVC" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d5e8d4;" value="«component»&lt;br&gt;&lt;b&gt;Security &amp;amp; Validation&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;SessionContext, Validator, ContactFormat, service.exception.*&lt;br&gt;&lt;i&gt;provides: CurrentUserProvider, SessionManager&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="500" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ACC" parent="SVC" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d5e8d4;" value="«component»&lt;br&gt;&lt;b&gt;Account Management&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;AuthService, PasswordResetService, UserService, AddressService&lt;br&gt;&lt;i&gt;provides: AddressLookup&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="520" x="650" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT" parent="SVC" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d5e8d4;" value="«component»&lt;br&gt;&lt;b&gt;Catalog Management&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;CategoryService, ProductService, ProductCatalogService, ProductFilter&lt;br&gt;&lt;i&gt;provides: ProductLookup&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="520" x="1230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="INV" parent="SVC" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d5e8d4;" value="«component»&lt;br&gt;&lt;b&gt;Inventory Management&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;InventoryService&lt;br&gt;&lt;i&gt;provides: StockDeduction&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="500" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ORD" parent="SVC" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d5e8d4;" value="«component»&lt;br&gt;&lt;b&gt;Order &amp;amp; Cart Management&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;CartService, OrderService, OrderAdminService&lt;br&gt;&lt;i&gt;provides: CartProvider, CartCleaner, PayableOrderStore, PurchaseChecker&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="520" x="650" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="REV" parent="SVC" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d5e8d4;" value="«component»&lt;br&gt;&lt;b&gt;Review Management&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;ReviewService" vertex="1">
+          <mxGeometry height="150" width="520" x="1230" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="PAY" parent="SVC" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d5e8d4;" value="«component»&lt;br&gt;&lt;b&gt;Payment Processing&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;PaymentService, PaymentVerifier" vertex="1">
+          <mxGeometry height="130" width="520" x="650" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="ADP" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontStyle=1;fontSize=16;fillColor=#fcfcfc;strokeColor=#666666;" value="«subsystem» Service layer: adapters (package org.example.service.adapter)" vertex="1">
+          <mxGeometry height="260" width="1800" y="2080" as="geometry" />
+        </mxCell>
+        <mxCell id="MEM" parent="ADP" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#efe0cf;" value="«component»&lt;br&gt;&lt;b&gt;In-memory Storage&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;InMemoryRepository and the seven InMemory...Repository classes&lt;br&gt;&lt;i&gt;provides: all repository ports&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="560" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="HASH" parent="ADP" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#efe0cf;" value="«component»&lt;br&gt;&lt;b&gt;Password Hashing&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;Pbkdf2PasswordHasher&lt;br&gt;&lt;i&gt;provides: PasswordHasher&lt;/i&gt;&lt;br&gt;uses javax.crypto" vertex="1">
+          <mxGeometry height="150" width="480" x="660" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="GATE" parent="ADP" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#efe0cf;" value="«component»&lt;br&gt;&lt;b&gt;Payment Gateway (simulated)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;SimulatedPaymentGateway&lt;br&gt;&lt;i&gt;provides: PaymentGateway&lt;/i&gt;" vertex="1">
+          <mxGeometry height="150" width="550" x="1200" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="MAIN" parent="1" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#f5f5f5;" value="«component»&lt;br&gt;&lt;b&gt;Main&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;Main (entry point: picks the adapters, creates the services and the menus)&lt;br&gt;DataSeeder (demo admin, customer and catalog)" vertex="1">
+          <mxGeometry height="130" width="600" x="550" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="TESTS" parent="1" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#eeeeee;" value="«component»&lt;br&gt;&lt;b&gt;Unit tests&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;src/test: service tests, contract tests (PaymentGateway, Repository), MainMenuTest" vertex="1">
+          <mxGeometry height="130" width="520" x="1250" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="TERMINAL" parent="1" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#ffffff;" value="«external»&lt;br&gt;&lt;b&gt;Terminal&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;standard input / output of the operating system" vertex="1">
+          <mxGeometry height="110" width="320" x="1880" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="PORTS" parent="1" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#d0eaea;" value="«component»&lt;br&gt;&lt;b&gt;Service Ports (package org.example.service.port)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;Repository, UserRepository, CategoryRepository, ProductRepository, CartRepository, OrderRepository, PaymentRepository, StockChangeRepository,&lt;br&gt;CurrentUserProvider, SessionManager, PasswordHasher, PaymentGateway, ProductLookup, AddressLookup, CartProvider, CartCleaner,&lt;br&gt;PurchaseChecker, PayableOrderStore, StockDeduction, PaymentResult, StockChangeRecord&lt;br&gt;&lt;i&gt;interfaces owned by the service layer: the use cases depend on them, the adapters implement them&lt;/i&gt;" vertex="1">
+          <mxGeometry height="200" width="1100" x="350" y="1790" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" edge="1" parent="1" source="MAIN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="CLI" value="«creates and starts»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" edge="1" parent="1" source="MAIN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="SVC" value="«creates and wires»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-40" y="85" />
+              <mxPoint x="-40" y="1330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d3" edge="1" parent="1" source="MAIN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ADP" value="«chooses the details»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-70" y="59" />
+              <mxPoint x="-70" y="2210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d4" edge="1" parent="1" source="TESTS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" target="SVC" value="«tests»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="85" />
+              <mxPoint x="1830" y="1190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d5" edge="1" parent="1" source="MENU" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="SCREENS_C" value="«uses»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" edge="1" parent="1" source="MENU" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="SCREENS_A" value="«uses»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d7" edge="1" parent="1" source="MENU" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="CONSOLE" value="«uses ConsoleIO»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8" edge="1" parent="1" source="SCREENS_C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="CONSOLE" value="«uses ConsoleIO»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d9" edge="1" parent="1" source="SCREENS_A" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="CONSOLE" value="«uses ConsoleIO»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d10" edge="1" parent="1" source="CONSOLE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="TERMINAL" value="stdin / stdout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d11" edge="1" parent="1" source="SCREENS_C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="SVC" value="calls AuthService, PasswordResetService, UserService, AddressService, ProductCatalogService, CategoryService, ReviewService, CartService, OrderService, PaymentService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d12" edge="1" parent="1" source="SCREENS_A" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.78;entryY=0;entryDx=0;entryDy=0;" target="SVC" value="calls ProductService, InventoryService, OrderAdminService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d13" edge="1" parent="1" source="CONSOLE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="SVC" value="catches ServiceException">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d14" edge="1" parent="1" source="SVC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="PORTS" value="«depends on abstractions»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d15" edge="1" parent="1" source="ADP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="PORTS" value="«implements»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d16" edge="1" parent="1" source="SVC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" target="MODEL" value="«uses entities»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-100" y="1610" />
+              <mxPoint x="-100" y="2500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d17" edge="1" parent="1" source="CLI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="MODEL" value="«uses entities»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-130" y="748" />
+              <mxPoint x="-130" y="2545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d18" edge="1" parent="1" source="MODEL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="JDK" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fillColor=#fffde7;strokeColor=#999999;spacing=8;size=14;" value="&lt;b&gt;Component diagram of the final code&lt;/b&gt; - components follow the packages and classes.&lt;br&gt;Dashed arrow = dependency (the arrow points to the component that is used). The service layer is split into use cases (which depend only on ports and the model), ports (interfaces they own) and adapters (details that implement the ports); italic lines list the ports a component provides. ConsoleIO is provided by Console I/O and required by the menus and screens.&lt;br&gt;Every use-case component also reads the current user through the port CurrentUserProvider (provided by Security &amp;amp; Validation). Data is kept in memory by the In-memory Storage component, so there is no database component." vertex="1">
+          <mxGeometry height="140" width="1900" y="-190" as="geometry" />
+        </mxCell>
+        <mxCell id="MODEL" parent="1" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#dae8fc;" value="«component»&lt;br&gt;&lt;b&gt;Domain Model (package org.example.model)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;User, Address, Category, Product, Review, Cart, CartItem, Order, OrderItem, Payment,&lt;br&gt;AddressSnapshot (value object), UserRole, OrderStatus, PaymentStatus,&lt;br&gt;ProductSortOption, Guard" vertex="1">
+          <mxGeometry height="150" width="900" x="450" y="2440" as="geometry" />
+        </mxCell>
+        <mxCell id="JDK" parent="1" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=12;strokeColor=#555555;fillColor=#ffffff;" value="«component»&lt;br&gt;&lt;b&gt;Java platform (JDK 17+)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;java.base (java.util, java.time, java.math, java.util.regex)&lt;br&gt;javax.crypto (PBKDF2 password hashing)" vertex="1">
+          <mxGeometry height="150" width="560" x="1500" y="2440" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
