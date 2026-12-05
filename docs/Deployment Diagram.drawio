@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="deployment-diagram" name="6. Deployment diagram">
+    <mxGraphModel dx="1829" dy="1043" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TITLE" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=15;" value="&lt;b&gt;Deployment diagram&lt;/b&gt; - the console application runs inside one JVM on the user&#39;s computer; developers build the jar and share the source through GitHub." vertex="1">
+          <mxGeometry height="40" width="1900" y="-90" as="geometry" />
+        </mxCell>
+        <mxCell id="DEV" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;" value="«device»&lt;br&gt;&lt;b&gt;Developer workstation&lt;/b&gt; (member-1, member-2)" vertex="1">
+          <mxGeometry height="520" width="800" as="geometry" />
+        </mxCell>
+        <mxCell id="DEVENV" parent="DEV" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" value="«executionEnvironment»&lt;br&gt;&lt;b&gt;IntelliJ IDEA + Maven 3 + JDK 17+&lt;/b&gt;" vertex="1">
+          <mxGeometry height="410" width="740" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_SRC" parent="DEVENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;src/main/java&lt;br&gt;(*.java, packages model, service, cli, Main)" vertex="1">
+          <mxGeometry height="90" width="220" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_TEST" parent="DEVENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;src/test/java&lt;br&gt;(JUnit 5 tests)" vertex="1">
+          <mxGeometry height="90" width="200" x="260" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_POM" parent="DEVENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;pom.xml&lt;br&gt;.gitignore" vertex="1">
+          <mxGeometry height="90" width="220" x="480" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_DOC" parent="DEVENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;docs: UML diagrams (*.drawio),&lt;br&gt;README.md, design document (PDF)" vertex="1">
+          <mxGeometry height="90" width="330" x="20" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="A_JAR" parent="DEVENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;&lt;b&gt;target/online-shop-1.0-SNAPSHOT.jar&lt;/b&gt;&lt;br&gt;(Main-Class: org.example.Main)" vertex="1">
+          <mxGeometry height="110" width="330" x="370" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="GH" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;" value="«device»&lt;br&gt;&lt;b&gt;GitHub server&lt;/b&gt;" vertex="1">
+          <mxGeometry height="520" width="800" x="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="GHENV" parent="GH" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" value="«executionEnvironment»&lt;br&gt;&lt;b&gt;Git repository (shared by both members)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="410" width="740" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_BR" parent="GHENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;branches: main, develop,&lt;br&gt;member-1, member-2, feature/*" vertex="1">
+          <mxGeometry height="90" width="340" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_PR" parent="GHENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;pull requests and code reviews&lt;br&gt;(feature -&gt; personal -&gt; develop -&gt; main)" vertex="1">
+          <mxGeometry height="90" width="340" x="380" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_REPO" parent="GHENV" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;source code, diagrams (*.drawio),&lt;br&gt;README.md, design document (PDF)" vertex="1">
+          <mxGeometry height="90" width="340" x="20" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="PC" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;" value="«device»&lt;br&gt;&lt;b&gt;User computer&lt;/b&gt; (customer / admin demo; any operating system)" vertex="1">
+          <mxGeometry height="720" width="1800" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="TERM" parent="PC" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" value="«executionEnvironment»&lt;br&gt;&lt;b&gt;Terminal&lt;/b&gt;&lt;br&gt;console window of the IDE or the OS" vertex="1">
+          <mxGeometry height="190" width="380" x="30" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="JVM" parent="PC" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" value="«executionEnvironment»&lt;br&gt;&lt;b&gt;JVM (JDK 17+)&lt;/b&gt;  -  command: java -jar online-shop-1.0-SNAPSHOT.jar" vertex="1">
+          <mxGeometry height="580" width="1290" x="480" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="A_JAR2" parent="JVM" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" value="«artifact»&lt;br&gt;&lt;b&gt;online-shop-1.0-SNAPSHOT.jar&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="330" x="30" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="M_MAIN" parent="JVM" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;verticalAlign=top;" value="«component»&lt;br&gt;&lt;b&gt;Main&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;Main, DataSeeder" vertex="1">
+          <mxGeometry height="100" width="440" x="520" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="M_CLI" parent="JVM" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;verticalAlign=top;" value="«subsystem»&lt;br&gt;&lt;b&gt;CLI layer&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;MainMenu, *Cli, ConsoleIO, ConsoleFormatter" vertex="1">
+          <mxGeometry height="100" width="440" x="520" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="M_SVC" parent="JVM" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;verticalAlign=top;" value="«subsystem»&lt;br&gt;&lt;b&gt;Service layer&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;use-case services, ports, adapters (in-memory repositories, PBKDF2 hasher, simulated gateway)" vertex="1">
+          <mxGeometry height="110" width="440" x="520" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="M_MDL" parent="JVM" style="shape=module;align=left;spacingLeft=24;jettyWidth=12;jettyHeight=6;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#555555;verticalAlign=top;" value="«subsystem»&lt;br&gt;&lt;b&gt;Domain Model&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;entities, AddressSnapshot, enums" vertex="1">
+          <mxGeometry height="100" width="440" x="520" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="N_MEM" parent="JVM" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fillColor=#fffde7;strokeColor=#999999;spacing=8;size=14;" value="&lt;b&gt;No database, no network service&lt;/b&gt;&lt;br&gt;All data (users, products, carts, orders, payments, stock history) lives in HashMaps inside the service objects in the JVM heap and is lost when the program exits. The payment gateway is simulated inside the same JVM." vertex="1">
+          <mxGeometry height="190" width="440" x="30" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dev_gh" edge="1" parent="1" source="DEV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="GH" value="«HTTPS / SSH»&lt;br&gt;git push, git pull, pull request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" edge="1" parent="1" source="A_SRC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="A_JAR" value="«mvn package»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" edge="1" parent="1" source="A_POM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="A_JAR" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep1" edge="1" parent="1" source="A_JAR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="A_JAR2" value="«deploy»&lt;br&gt;copy the jar and run it">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="man0" edge="1" parent="1" source="A_JAR2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M_MAIN" value="«manifest»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="man1" edge="1" parent="1" source="A_JAR2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M_CLI" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="man2" edge="1" parent="1" source="A_JAR2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M_SVC" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="man3" edge="1" parent="1" source="A_JAR2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M_MDL" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_term_jvm" edge="1" parent="1" source="TERM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="JVM" value="stdin / stdout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fillColor=#fffde7;strokeColor=#999999;spacing=8;size=14;" value="Cubes = nodes («device»), yellow boxes = execution environments, folded boxes = artifacts, green boxes = components that the jar realises («manifest»). For the course demo the developer workstation and the user computer are often the same machine; they are drawn apart because building and running are different jobs." vertex="1">
+          <mxGeometry height="100" width="1900" y="-200" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
